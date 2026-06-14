@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Панель управления</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Панель управления</h1>
+        <p>Привет, <strong><%= user.username %></strong>!</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>👥 Пользователей</h3>
+                <p><%= stats.totalUsers %></p>
+            </div>
+            <div class="stat-card">
+                <h3>💰 Всего монет</h3>
+                <p><%= stats.totalMoney.toLocaleString() %></p>
+            </div>
+            <div class="stat-card">
+                <h3>⚠️ Варнов</h3>
+                <p><%= stats.totalWarns %></p>
+            </div>
+            <div class="stat-card">
+                <h3>📺 YouTube каналов</h3>
+                <p><%= stats.trackedChannels %></p>
+            </div>
+            <div class="stat-card">
+                <h3>🛒 Товаров</h3>
+                <p><%= stats.shopItems %></p>
+            </div>
+        </div>
+        
+        <nav class="menu-grid">
+            <a href="/users" class="menu-card">👥 Пользователи</a>
+            <a href="/warnings" class="menu-card">⚠️ Варны</a>
+            <a href="/shop-admin" class="menu-card">🛒 Магазин</a>
+            <a href="/youtube" class="menu-card">📺 YouTube</a>
+            <a href="/leaderboard" class="menu-card">🏆 Топ игроков</a>
+            <a href="/logs" class="menu-card">📋 Логи действий</a>
+        </nav>
+        
+        <h2>⚙️ Настройки бота</h2>
+        <form method="POST" action="/api/config">
+            <label>Префикс команд:</label>
+            <input type="text" name="prefix" value="<%= config.prefix %>">
+            
+            <label>Приветственное сообщение (используй {user} для упоминания):</label>
+            <input type="text" name="welcomeMessage" value="<%= config.welcomeMessage %>">
+            
+            <label>ID роли для автороли:</label>
+            <input type="text" name="autoRoleId" value="<%= config.autoRoleId || '' %>">
+            
+            <h3>💰 Настройки экономики</h3>
+            <label>Ежедневный бонус:</label>
+            <input type="number" name="dailyAmount" value="<%= config.economy.dailyAmount %>">
+            
+            <label>Мин. награда за работу:</label>
+            <input type="number" name="workMin" value="<%= config.economy.workMin %>">
+            
+            <label>Макс. награда за работу:</label>
+            <input type="number" name="workMax" value="<%= config.economy.workMax %>">
+            
+            <button type="submit" class="btn">Сохранить</button>
+        </form>
+        
+        <a href="/logout" class="btn btn-danger">Выйти</a>
+    </div>
+</body>
+</html>

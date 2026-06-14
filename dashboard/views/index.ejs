@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Discord Bot Panel</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Discord Bot Panel</h1>
+        <% if (user) { %>
+            <p>Привет, <strong><%= user.username %></strong>!</p>
+            <a href="/dashboard" class="btn">Перейти в панель</a>
+            <a href="/logout" class="btn btn-danger">Выйти</a>
+        <% } else { %>
+            <p>Авторизуйся через Discord, чтобы управлять ботом</p>
+            <a href="/auth/discord" class="btn">Войти через Discord</a>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Варны</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ Варны пользователей</h1>
+        <p><a href="/dashboard">← Назад</a></p>
+        
+        <% if (Object.keys(warnings).length === 0) { %>
+            <p>Нет варнов</p>
+        <% } else { %>
+            <% Object.keys(warnings).forEach(function(userId) { %>
+                <h3>Пользователь: <%= userId %></h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Модератор</th>
+                            <th>Причина</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% warnings[userId].forEach(function(w) { %>
+                        <tr>
+                            <td><%= w.moderator %></td>
+                            <td><%= w.reason %></td>
+                            <td><%= new Date(w.date).toLocaleString() %></td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+                <form method="POST" action="/api/warnings/clear">
+                    <input type="hidden" name="userId" value="<%= userId %>">
+                    <button type="submit" class="btn-small btn-danger">Очистить варны</button>
+                </form>
+                <hr>
+            <% }); %>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube отслеживание</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📺 YouTube отслеживание</h1>
+        <p><a href="/dashboard">← Назад</a></p>
+        
+        <h2>Добавить канал</h2>
+        <form method="POST" action="/api/youtube/add">
+            <label>ID канала YouTube:</label>
+            <input type="text" name="channelId" placeholder="UCXuqSBlHAE6Xw-yeJA0Tunw" required>
+            
+            <label>Название канала:</label>
+            <input type="text" name="channelName" placeholder="Название" required>
+            
+            <label>ID Discord канала для уведомлений (необязательно):</label>
+            <input type="text" name="discordChannelId" placeholder="Оставьте пустым для текущего канала">
+            
+            <button type="submit">➕ Добавить</button>
+        </form>
+        
+        <h2>Отслеживаемые каналы</h2>
+        <% if (channels.length === 0) { %>
+            <p>Нет отслеживаемых каналов</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr><th>Канал</th><th>Channel ID</th><th>Discord канал</th><th>Статус</th><th>Действие</th></tr>
+                </thead>
+                <tbody>
+                    <% channels.forEach(ch => { %>
+                    <tr>
+                        <td><strong><%= ch.channelName %></strong></td>
+                        <td><code><%= ch.channelId %></code></td>
+                        <td><%= ch.discordChannelId || 'Не указан' %></td>
+                        <td><%= ch.lastVideoId ? '✅ Активен' : '⏳ Ожидание' %></td>
+                        <td>
+                            <form method="POST" action="/api/youtube/remove" style="display:inline">
+                                <input type="hidden" name="channelId" value="<%= ch.channelId %>">
+                                <button type="submit" class="btn-small btn-danger">🗑 Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+        
+        <p class="info">💡 Каналы проверяются каждые 5 минут. При новом видео бот отправит уведомление в указанный Discord канал.</p>
+    </div>
+</body>
+</html>

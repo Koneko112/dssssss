@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Управление магазином</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Управление магазином</h1>
+        <p><a href="/dashboard">← Назад</a></p>
+        
+        <h2>Добавить товар</h2>
+        <form method="POST" action="/api/shop/add">
+            <label>Название:</label>
+            <input type="text" name="name" required>
+            
+            <label>Цена (монет):</label>
+            <input type="number" name="price" required>
+            
+            <label>Описание:</label>
+            <input type="text" name="description">
+            
+            <label>Эмодзи:</label>
+            <input type="text" name="emoji" placeholder="🎁">
+            
+            <button type="submit">➕ Добавить</button>
+        </form>
+        
+        <h2>Существующие товары</h2>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Эмодзи</th><th>Название</th><th>Цена</th><th>Описание</th><th>Действие</th></tr>
+            </thead>
+            <tbody>
+                <% items.forEach(item => { %>
+                <tr>
+                    <td><%= item.id %></td>
+                    <td><%= item.emoji %></td>
+                    <td><%= item.name %></td>
+                    <td><%= item.price %></td>
+                    <td><%= item.description %></td>
+                    <td>
+                        <form method="POST" action="/api/shop/remove" style="display:inline">
+                            <input type="hidden" name="itemId" value="<%= item.id %>">
+                            <button type="submit" class="btn-small btn-danger">❌ Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
